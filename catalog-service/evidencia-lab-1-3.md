@@ -39,9 +39,9 @@ docker login
 docker push sodasi/catalog-service:1.0.0
 ```
 
-![docker push exitoso](evidencias/01-docker-push.png)
 
-![Tag 1.0.0 en Docker Hub](evidencias/02-dockerhub-tag.png)
+
+
 
 ### 2.3 Verificación de descarga desde Docker Hub
 
@@ -101,7 +101,7 @@ El laboratorio indica que este archivo no requiere cambios, pero se ajustó el `
     name: http
 ```
 
-![Contenido de 01-deployment.yaml](evidencias/03-deployment-yaml.png)
+
 
 ---
 
@@ -136,7 +136,7 @@ src\main\resources\application.properties:5:quarkus.http.port=8081
 
 **Comportamiento observado:** la `readinessProbe` falló y Kubernetes mantuvo el pod fuera del tráfico (`READY 0/1`). La `livenessProbe` falló 3 veces seguidas y Kubernetes reinició el contenedor automáticamente, hasta acumular 6 reinicios.
 
-![Eventos del primer despliegue](evidencias/04-primer-despliegue-eventos.png)
+
 
 ### 4.2 Corrección y despliegue exitoso
 
@@ -188,8 +188,6 @@ Events:
 - Kubernetes no registra eventos cuando los probes tienen éxito, solo cuando fallan. La validación exitosa se demuestra con `Ready: True`, `Restart Count: 0` y `READY 1/1`.
 - Las 2 fallas `503` de `/ready` en 96 segundos corresponden a la simulación de 95% de disponibilidad del endpoint. A diferencia del primer despliegue, la aplicación sí respondía; Kubernetes retiró el pod del tráfico momentáneamente y lo reincorporó **sin reiniciarlo**.
 
-![Pod en estado Running 1/1](evidencias/05-pod-running.png)
-
 ---
 
 ## 5. Validación del funcionamiento del servicio
@@ -211,8 +209,6 @@ Content-Type: application/json;charset=UTF-8
 
 {"status":"SUCCESS","data":["Product A","Product B","Product C"]}
 ```
-
-![Respuesta DEGRADED_CACHE](evidencias/06-degraded-cache.png)
 
 ### 5.2 Health checks
 
